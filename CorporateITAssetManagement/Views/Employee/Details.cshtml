@@ -1,0 +1,47 @@
+@model CorporateITAssetManagement.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5>@Model.FirstName @Model.LastName</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Department:</strong> @Model.Department</p>
+                    <p><strong>Hire Date:</strong> @Model.HireDate.ToString("yyyy-MM-dd")</p>
+                    <p><strong>Assigned Equipment:</strong> <span class="badge bg-primary">@Model.Equipments.Count</span></p>
+                    
+                    @if (Model.Equipments.Any())
+                    {
+                        <h6 class="mt-4">Equipment List:</h6>
+                        <ul class="list-group">
+                            @foreach (var equipment in Model.Equipments)
+                            {
+                                <li class="list-group-item">
+                                    @equipment.Name (@equipment.SerialNumber)
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Edit", "Employee", new { id = Model.Id })" class="btn btn-warning">Edit</a>
+                        <a href="@Url.Action("Index", "Employee")" class="btn btn-secondary">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+</style>

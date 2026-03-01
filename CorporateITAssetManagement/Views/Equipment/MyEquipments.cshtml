@@ -1,0 +1,43 @@
+@model IEnumerable<CorporateITAssetManagement.Models.Equipment>
+
+@{
+    ViewData["Title"] = "My Equipment";
+}
+
+<div class="container mt-5">
+    <h1 class="text-white mb-4"><strong>My Assigned Equipment</strong></h1>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var equipment in Model)
+            {
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@equipment.Name</h5>
+                            <p class="card-text">
+                                <strong>Serial Number:</strong> @equipment.SerialNumber<br>
+                                <strong>Category:</strong> @equipment.Category<br>
+                                <strong>Status:</strong> <span class="badge bg-info">Assigned</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <strong>No Equipment Assigned</strong>
+            <p>You currently don't have any equipment assigned to you.</p>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+</style>

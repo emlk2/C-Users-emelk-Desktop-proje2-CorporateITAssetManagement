@@ -1,0 +1,56 @@
+@model CorporateITAssetManagement.Models.Equipment
+
+@{
+    ViewData["Title"] = "Equipment Details";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5>@Model.Name</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Serial Number:</strong> @Model.SerialNumber</p>
+                    <p><strong>Category:</strong> @Model.Category</p>
+                    <p><strong>Status:</strong> 
+                        @if (Model.Status == "Available")
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else if (Model.Status == "Assigned")
+                        {
+                            <span class="badge bg-info">Assigned</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Broken</span>
+                        }
+                    </p>
+                    <p><strong>Purchase Date:</strong> @Model.PurchaseDate.ToString("yyyy-MM-dd")</p>
+                    @if (Model.AssignedEmployee != null)
+                    {
+                        <p><strong>Assigned To:</strong> @Model.AssignedEmployee.FirstName @Model.AssignedEmployee.LastName</p>
+                        <p><strong>Department:</strong> @Model.AssignedEmployee.Department</p>
+                    }
+                    else
+                    {
+                        <p><strong>Assigned To:</strong> <span class="text-muted">Not Assigned</span></p>
+                    }
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Assign", "Equipment", new { id = Model.Id })" class="btn btn-primary">Assign</a>
+                        <a href="@Url.Action("Index", "Equipment")" class="btn btn-secondary">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+</style>
