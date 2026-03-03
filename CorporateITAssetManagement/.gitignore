@@ -1,0 +1,8 @@
+bin/
+obj/
+*.db
+*.UserSecrets.json
+.vscode/
+*.vs/
+wwwroot/lib/
+**/appsettings*.json
