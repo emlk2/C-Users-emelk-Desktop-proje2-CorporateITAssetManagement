@@ -1,0 +1,8 @@
+{
+  "build": {
+    "builder": "dockerfile"
+  },
+  "deploy": {
+    "startCommand": "dotnet CorporateITAssetManagement.dll"
+  }
+}
